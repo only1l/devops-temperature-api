@@ -1,0 +1,24 @@
+Проверка истории репозитория, рабочих файлов и конфигурации CI
+UTC: 2026-11-29 12:24:39
+HEAD: 26918ff134fe9bb5f2e53b84cd102808725c518a
+Уникальных коммитов во всех ссылках Git: 6
+
+Gitleaks 8.24.3
+actionlint 1.7.7
+
+gitleaks git --redact --no-banner --no-color --log-opts=--all .
+Код выхода: 0
+4 commits scanned.
+scanned ~54105 bytes (54.10 KB) in 183ms
+no leaks found
+
+gitleaks dir --redact --no-banner --no-color .
+Код выхода: 0
+scanned ~117072 bytes (117.07 KB) in 18.8ms
+no leaks found
+
+actionlint -color=false .github/workflows/ci.yml
+Код выхода: 0
+Замечаний к конфигурации workflow нет.
+
+Gitleaks использовал стандартные правила. В проверке истории учтены все Git-ссылки.

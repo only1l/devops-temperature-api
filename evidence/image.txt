@@ -1,0 +1,27 @@
+Git revision: 26918ff134fe9bb5f2e53b84cd102808725c518a
+Docker Engine: 29.9.3
+Docker Compose: 5.7.1
+Platform: linux/amd64
+Image ID: sha256:2cc2c264cafa0ba6d04cbf600799250f6e1027b783bbdefd12cf9f7d803305da
+OCI version: 1.0.0
+OCI revision: 26918ff134fe9bb5f2e53b84cd102808725c518a
+
+$ docker compose ps
+api	temperature-api:v1.0.0	running	healthy
+grafana	grafana/grafana:12.3.1	running
+prometheus	prom/prometheus:v3.5.1	running
+
+$ docker images temperature-api:v1.0.0
+temperature-api	v1.0.0	2cc2c264cafa	181MB
+
+SHA_TAG=sha-26918ff134fe9bb5f2e53b84cd102808725c518a
+$ docker save -o temperature-api-v1.0.0-linux-amd64.tar temperature-api:v1.0.0 "temperature-api:$SHA_TAG"
+Compressed with gzip. File: temperature-api-v1.0.0-linux-amd64.tar.gz (43841811 bytes)
+SHA256: fc9e50f49f3e011700a5ae181c28b686c3016a06726b523e29bec185290e2f72
+$ docker image rm "temperature-api:$SHA_TAG"
+$ docker load -i temperature-api-v1.0.0-linux-amd64.tar.gz
+Exit 0. Both image tags restored.
+$ docker run -d -p 127.0.0.1::8000 "temperature-api:$SHA_TAG"
+GET http://127.0.0.1:55961/health
+HTTP 200 {"status": "ok", "version": "1.0.0"}
+Restored image ID matches the original.

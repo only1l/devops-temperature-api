@@ -1,0 +1,52 @@
+git ref: demo/ci-regression
+$ python -m unittest discover -s tests -v
+test_reference_temperatures (test_service.ConversionTests.test_reference_temperatures) ...
+  test_reference_temperatures (test_service.ConversionTests.test_reference_temperatures) (source='c', target='f') ... FAIL
+  test_reference_temperatures (test_service.ConversionTests.test_reference_temperatures) (source='k', target='f') ... FAIL
+test_rejects_missing_duplicate_unknown_parameters_and_units (test_service.ConversionTests.test_rejects_missing_duplicate_unknown_parameters_and_units) ... ok
+test_rejects_nonfinite_input (test_service.ConversionTests.test_rejects_nonfinite_input) ... ok
+test_rejects_overflow_in_result (test_service.ConversionTests.test_rejects_overflow_in_result) ... ok
+test_rejects_values_below_absolute_zero (test_service.ConversionTests.test_rejects_values_below_absolute_zero) ... ok
+test_bad_conversion_over_http (test_service.HttpTests.test_bad_conversion_over_http) ... ok
+test_conversion_over_http (test_service.HttpTests.test_conversion_over_http) ... FAIL
+test_health (test_service.HttpTests.test_health) ... ok
+test_metrics_scrapes_do_not_count_as_api_traffic (test_service.HttpTests.test_metrics_scrapes_do_not_count_as_api_traffic) ... ok
+test_unknown_route (test_service.HttpTests.test_unknown_route) ... ok
+test_unsupported_method (test_service.HttpTests.test_unsupported_method) ... ok
+test_concurrent_updates_and_cumulative_buckets (test_service.MetricTests.test_concurrent_updates_and_cumulative_buckets) ... ok
+
+======================================================================
+FAIL: test_reference_temperatures (test_service.ConversionTests.test_reference_temperatures) (source='c', target='f')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests\test_service.py", line 25, in test_reference_temperatures
+    self.assertAlmostEqual(response["result"], expected)
+AssertionError: 67.0 != 68 within 7 places (1.0 difference)
+
+======================================================================
+FAIL: test_reference_temperatures (test_service.ConversionTests.test_reference_temperatures) (source='k', target='f')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests\test_service.py", line 25, in test_reference_temperatures
+    self.assertAlmostEqual(response["result"], expected)
+AssertionError: -460.67 != -459.67 within 7 places (1.0 difference)
+
+======================================================================
+FAIL: test_conversion_over_http (test_service.HttpTests.test_conversion_over_http)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests\test_service.py", line 83, in test_conversion_over_http
+    self.assertEqual(json.loads(body), {"value": 20, "from": "c", "to": "f", "result": 68})
+AssertionError: {'value': 20.0, 'from': 'c', 'to': 'f', 'result': 67.0} != {'value': 20, 'from': 'c', 'to': 'f', 'result': 68}
+- {'from': 'c', 'result': 67.0, 'to': 'f', 'value': 20.0}
+?                          ^^^                        --
+
++ {'from': 'c', 'result': 68, 'to': 'f', 'value': 20}
+?                          ^
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.565s
+
+FAILED (failures=3)
+exit=1

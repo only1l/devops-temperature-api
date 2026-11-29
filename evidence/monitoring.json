@@ -1,0 +1,51 @@
+{
+  "dashboard": "Temperature API",
+  "uid": "temperature-api",
+  "target_up": 1,
+  "requests_observed": 604,
+  "panels": {
+    "Запросов с запуска (A)": {
+      "query": "sum(http_requests_total{job=\"temperature-api\"}) or 0 * max(up{job=\"temperature-api\"})",
+      "values": [
+        604.0
+      ]
+    },
+    "Ошибок HTTP с запуска (A)": {
+      "query": "sum(http_requests_total{job=\"temperature-api\",status=~\"[45]..\"}) or 0 * max(up{job=\"temperature-api\"})",
+      "values": [
+        61.0
+      ]
+    },
+    "Время ответа p95 · 1 мин (A)": {
+      "query": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"temperature-api\"}[1m])))",
+      "values": [
+        9.553370786516853e-05
+      ]
+    },
+    "Доступность API (A)": {
+      "query": "max(up{job=\"temperature-api\"})",
+      "values": [
+        1.0
+      ]
+    },
+    "Запросы в секунду по коду HTTP (A)": {
+      "query": "sum by (status) (rate(http_requests_total{job=\"temperature-api\"}[1m]))",
+      "values": [
+        2.9272727272727272,
+        0.32727272727272727
+      ]
+    },
+    "Серверное время ответа (A)": {
+      "query": "histogram_quantile(0.50, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"temperature-api\"}[1m])))",
+      "values": [
+        5.0280898876404495e-05
+      ]
+    },
+    "Серверное время ответа (B)": {
+      "query": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"temperature-api\"}[1m])))",
+      "values": [
+        9.553370786516853e-05
+      ]
+    }
+  }
+}

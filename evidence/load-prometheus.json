@@ -1,0 +1,60 @@
+{
+  "source": "http://127.0.0.1:9090/api/v1/query",
+  "load_file": "load.json",
+  "window_seconds": 30,
+  "evaluation_time_utc": "2026-11-29T12:24:08+00:00",
+  "queries": {
+    "available": {
+      "promql": "up{job=\"temperature-api\"}",
+      "result": [
+        {
+          "metric": {
+            "__name__": "up",
+            "instance": "api:8000",
+            "job": "temperature-api"
+          },
+          "value": [
+            1795955048,
+            "1"
+          ]
+        }
+      ]
+    },
+    "rps": {
+      "promql": "sum(rate(http_requests_total{job=\"temperature-api\"}[30s]))",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1795955048,
+            "10"
+          ]
+        }
+      ]
+    },
+    "http_4xx_fraction": {
+      "promql": "sum(rate(http_requests_total{job=\"temperature-api\",status=~\"4..\"}[30s])) / sum(rate(http_requests_total{job=\"temperature-api\"}[30s]))",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1795955048,
+            "0.1"
+          ]
+        }
+      ]
+    },
+    "server_p95_seconds": {
+      "promql": "histogram_quantile(0.95,sum by (le) (rate(http_request_duration_seconds_bucket{job=\"temperature-api\"}[30s])))",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1795955048,
+            "0.00009538152610441767"
+          ]
+        }
+      ]
+    }
+  }
+}

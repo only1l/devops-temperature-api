@@ -1,0 +1,29 @@
+Captured at 2026-11-29 12:24:21 UTC
+Image revision 26918ff134fe9bb5f2e53b84cd102808725c518a
+
+curl -sS -i 'http://127.0.0.1:8000/health'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.13.18
+Date: Sun, 29 Nov 2026 12:24:21 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 36
+
+{"status": "ok", "version": "1.0.0"}
+
+curl -sS -i 'http://127.0.0.1:8000/api/convert?value=20&from=c&to=f'
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.13.18
+Date: Sun, 29 Nov 2026 12:24:21 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 55
+
+{"value": 20.0, "from": "c", "to": "f", "result": 68.0}
+
+curl -sS -i 'http://127.0.0.1:8000/api/convert?value=bad&from=c&to=f'
+HTTP/1.0 400 Bad Request
+Server: BaseHTTP/0.6 Python/3.13.18
+Date: Sun, 29 Nov 2026 12:24:22 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 42
+
+{"error": "value must be a finite number"}

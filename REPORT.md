@@ -6,8 +6,8 @@
 
 | № | Требование | Результат и доказательство |
 | ---: | --- | --- |
-| 1 | Git-репозиторий | Я веду проект в приватном репозитории. Ссылка открывается у пользователей с доступом. Для сдачи по исходному условию ТЗ требуется публичная видимость. [Репозиторий](https://github.com/only1l/devops-temperature-api) · [История основной ветки](https://github.com/only1l/devops-temperature-api/commits/main/) |
-| 2 | Отсутствие секретов | Gitleaks проверил историю и рабочие файлы. GitHub API вернул 0 секретов репозитория в Actions. В отчёт приложен ответ API. Скриншот закрытой страницы настроек отсутствует. [Правила исключений](.gitignore) · [Протокол Gitleaks](evidence/security.txt) · [Ответ API](evidence/secrets.json) · [Настройки Secrets для владельца](https://github.com/only1l/devops-temperature-api/settings/secrets/actions) |
+| 1 | Публичный Git-репозиторий | Исходники, история коммитов и отчёт доступны без входа в GitHub. [Репозиторий](https://github.com/only1l/devops-temperature-api) · [История основной ветки](https://github.com/only1l/devops-temperature-api/commits/main/) |
+| 2 | Отсутствие секретов | Gitleaks проверил историю и рабочие файлы и не обнаружил секретов. В настройках GitHub Actions список Repository secrets пуст. [Правила исключений](.gitignore) · [Протокол Gitleaks](evidence/security.txt) · [Ответ API](evidence/secrets.json) · [Скриншот настроек Actions](evidence/github-secrets.png) |
 | 3 | Инструкция по запуску | Указаны зависимости, команда запуска, адреса и действия при занятом порте. [Запуск по README](README.md#запуск) |
 | 4 | HTTP API | `/health` вернул HTTP 200 и версию, перевод 20 °C дал 68 °F, строка вместо числа вернула HTTP 400. [Команды и ожидаемые ответы](README.md#проверка-api) · [Фактические ответы curl](evidence/api.txt) |
 | 5 | Автоматический CI | При push и pull request в `main` успешно прошли проверки и интеграционная сборка. На контрольной регрессии тесты обнаружили ошибку, этап сборки пропущен. [Успешный push](https://github.com/only1l/devops-temperature-api/actions/runs/46261977601) · [Pull request № 1](https://github.com/only1l/devops-temperature-api/pull/1) · [Проверка pull request](https://github.com/only1l/devops-temperature-api/actions/runs/46262281287) · [Отказ на регрессии](https://github.com/only1l/devops-temperature-api/actions/runs/46261977522) · [Workflow](.github/workflows/ci.yml) |
@@ -16,6 +16,12 @@
 | 8 | Версионированный образ | Образ Linux/amd64 доступен в релизе. После `docker load` я запустил отдельный контейнер и получил HTTP 200 от `/health`. [Архив образа и SHA256SUMS](https://github.com/only1l/devops-temperature-api/releases/tag/v1.0.0) · [Версия, OCI-метки и запуск](evidence/image.txt) |
 | 9 | Prometheus и Grafana | Prometheus опрашивал приложение каждые 5 секунд. Проверены шесть панелей Grafana, включая счётчик, задержку, ошибки и доступность. [Конфигурация опроса](monitoring/prometheus.yml) · [Дашборд](monitoring/grafana/dashboards/temperature-api.json) · [Скриншот](evidence/grafana.png) · [Данные панелей](evidence/monitoring.json) |
 | 10 | Нагрузочное тестирование | За 60 секунд выполнено 600 запросов. Все ответы прошли проверку содержимого и статуса. [Сценарий](tools/load_test.py) · [Подробный отчёт](evidence/load-report.md) · [Исходные измерения](evidence/load.json) |
+
+## Настройки GitHub Actions
+
+На вкладке **Secrets** в разделе **Repository secrets** GitHub показывает, что список пуст.
+
+![Раздел Repository secrets на странице настроек GitHub Actions](evidence/github-secrets.png)
 
 ## Результаты нагрузки
 
